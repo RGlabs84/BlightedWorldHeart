@@ -3,7 +3,7 @@
 # 🫀 The Blighted World Heart
 
 ![ᚺ THE BLIGHTED WORLD HEART · A RAID AT EVERY ALTAR](https://img.shields.io/badge/THE_BLIGHTED_WORLD_HEART-A_RAID_AT_EVERY_ALTAR-5b2a6e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMiAxVjEzTTggMVYxM00yIDVMOCA5IiBmaWxsPSJub25lIiBzdHJva2U9IiNhNDg5YWYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)
-![VERSION · 1.2.1](https://img.shields.io/badge/VERSION-1.2.1-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 1.2.2](https://img.shields.io/badge/VERSION-1.2.2-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![CLIENT + SERVER · EVERYONE NEEDS IT](https://img.shields.io/badge/CLIENT_%2B_SERVER-EVERYONE_NEEDS_IT-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
 | 🫀 **8 altars** | 👹 **6 Hive Sub-Bosses** | 🗡️ **367 items** | ☠️ **One faction** |
@@ -20,20 +20,16 @@ As it bleeds it summons Sub-Bosses. When it dies it scatters Blighted gear, stro
 
 ---
 
-![ᛞ NEW IN 1.2.1 · THE HIVE'S OWN · ONE FACTION](https://img.shields.io/badge/NEW_IN_1.2.1-THE_HIVE%27S_OWN_%C2%B7_ONE_FACTION-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 1.2.2 · A BAR YOU CAN READ](https://img.shields.io/badge/NEW_IN_1.2.2-A_BAR_YOU_CAN_READ-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-**The Heart no longer borrows its Sub-Bosses. Six of its own crawl out of the Hive, and everything it calls now fights on one side.**
+**The Heart's health bar is easy to read in every biome now.**
 
 | You | It |
 |---|---|
-| **wear a Heart down** | calls one of six Hive Sub-Bosses: vanilla creatures overgrown with the Hive's bark crust, roots, branches and staring eyes |
-| **fight at different altars** | meet different ones: each altar has its own (the Ledger names them), the Ashlands and Deep North can call any of the six |
-| **fight a Black Forest Heart** | Greydwarfs and Skeletons come for you together instead of brawling with each other |
-| **bring tames** | your wolves and boars fight the horde, and the horde fights them |
-| **fight near wild creatures or another boss** | the horde attacks them too: the Heart is an enemy of everything |
-| **are the server admin** | `Blighted Faction` turns the faction off and gives the summons their vanilla factions back |
+| **fight a Swamp Heart** | its bar is a bright bog green, not mud brown on a dark bar in a brown swamp |
+| **fight a Mistlands Heart** | its bar is a bright violet, not dark purple |
 
-🔹 Each Sub-Boss takes on the Heart's biome colour, and keeps its faction when someone logs off mid-fight and the area changes hands.
+🔹 Still here from 1.2.0: six Hive Sub-Bosses of the Heart's own, and one Blighted faction that fights everything else.
 
 ---
 

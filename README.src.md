@@ -22,20 +22,16 @@ As it bleeds it summons Sub-Bosses. When it dies it scatters Blighted gear, stro
 
 ---
 
-{{rune ᛞ | NEW IN {{version}} | THE HIVE'S OWN · ONE FACTION | 8b1e1e}}
+{{rune ᛞ | NEW IN {{version}} | A BAR YOU CAN READ | 8b1e1e}}
 
-**The Heart no longer borrows its Sub-Bosses. Six of its own crawl out of the Hive, and everything it calls now fights on one side.**
+**The Heart's health bar is easy to read in every biome now.**
 
 | You | It |
 |---|---|
-| **wear a Heart down** | calls one of six Hive Sub-Bosses: vanilla creatures overgrown with the Hive's bark crust, roots, branches and staring eyes |
-| **fight at different altars** | meet different ones: each altar has its own (the Ledger names them), the Ashlands and Deep North can call any of the six |
-| **fight a Black Forest Heart** | Greydwarfs and Skeletons come for you together instead of brawling with each other |
-| **bring tames** | your wolves and boars fight the horde, and the horde fights them |
-| **fight near wild creatures or another boss** | the horde attacks them too: the Heart is an enemy of everything |
-| **are the server admin** | {{key Blighted Faction}} turns the faction off and gives the summons their vanilla factions back |
+| **fight a Swamp Heart** | its bar is a bright bog green, not mud brown on a dark bar in a brown swamp |
+| **fight a Mistlands Heart** | its bar is a bright violet, not dark purple |
 
-🔹 Each Sub-Boss takes on the Heart's biome colour, and keeps its faction when someone logs off mid-fight and the area changes hands.
+🔹 Still here from 1.2.0: six Hive Sub-Bosses of the Heart's own, and one Blighted faction that fights everything else.
 
 ---
 

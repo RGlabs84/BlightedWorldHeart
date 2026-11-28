@@ -308,10 +308,10 @@ namespace BlightedHeart
             {
                 case Heightmap.Biome.Meadows: return new Color(0.2f, 0.8f, 0.2f);
                 case Heightmap.Biome.BlackForest: return new Color(0.5f, 0.1f, 0.8f);
-                case Heightmap.Biome.Swamp: return new Color(0.4f, 0.3f, 0.1f);
+                case Heightmap.Biome.Swamp: return new Color(0.45f, 0.85f, 0.15f); // bog green (1.2.2: the old mud brown vanished on the dark bar in a brown swamp)
                 case Heightmap.Biome.Mountain: return new Color(0.8f, 0.9f, 1.0f);
                 case Heightmap.Biome.Plains: return new Color(0.9f, 0.7f, 0.2f);
-                case Heightmap.Biome.Mistlands: return new Color(0.3f, 0.1f, 0.5f);
+                case Heightmap.Biome.Mistlands: return new Color(0.65f, 0.4f, 1.0f); // bright violet (1.2.2: the old dark purple was hard to read on the dark bar)
                 case Heightmap.Biome.AshLands: return new Color(1.0f, 0.2f, 0.0f);
                 case Heightmap.Biome.DeepNorth: return new Color(0.9f, 0.9f, 1.0f);
                 default: return Color.white;

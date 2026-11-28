@@ -7,6 +7,15 @@
 
 ---
 
+## 🟢 [1.2.2]
+
+### 🛠️ Fixed
+- **The Swamp Heart's health bar was hard to read.** It was a dark mud brown on the bar's near-black background, in a brown swamp. It is now a bright **bog green**.
+- **The Mistlands Heart's health bar** was a dark purple on the same dark background. It is now a bright **violet**.
+
+### 🔁 Compatibility
+- Only the health bar's colour changed. Everyone must still update together: server and every client need 1.2.2.
+
 ## 🟢 [1.2.1]
 
 ### 🛠️ Fixed

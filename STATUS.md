@@ -1,17 +1,17 @@
 <!-- CHECKPOINT -->
-Updated: 2026-11-23
-RELEASED 1.2.1 hotfix (owner: "publish 1.2.1 to hexium ts and gh"), FROZEN: HexiumDistrib/BlightedWorldHeart-v1.2.1.zip
-  (md5 eaeb47b5, DLL 27b9a970). Thunderstore Wubarrk-BlightedWorldHeart-1.2.1 (download back 7 of 7 identical); Hexium
-  upload 522 (6 of 7: manifest rewritten as usual). GitHub: branch release/1.2.1, release v1.2.1 with the same zip.
-Fixed (owner playtest 2026-11-23): Sub-Boss damage = donor's vanilla hit, no star bonus, capped per biome (owner: "cap to
-  biome"); no vanilla loot from any summon on any machine + Sub-Boss gear roll 25% (owner's pick); the Heart saves its biome
-  and Sub-Boss memory, so it resumes after everyone dies / a reload (was: no waves, Sub-Bosses or loot).
-Gate: 7 PASS, 0 FAIL, 4 NOT ASSESSED. Build 0/0; refcheck client+server OK (4654 refs, 16 Harmony targets); server smoke
-  PASS (6 of 6 prefabs, 0 errors); client autotest 140 of 140 (new phases D damage/drops, R resume); fold 0 failed of 20,
-  26 badges checked, PDB match. NOT ASSESSED: design check (no DESIGN.md), clean Gale install, 1.2.0 saves, multiplayer.
-Rollback: players go back to the 1.2.0 zip; 1.2.1 only adds ZDO keys (blighted_biome, blighted_summoned) that 1.2.0 ignores.
-Next step: owner's Gale pass (clean install, a 1.2.0 world with a live Heart, two players). PR #1 (1.2.0 -> main) still open;
-  release/1.2.1 contains it. Any further change = 1.2.2.
+Updated: 2026-11-28 14:50 EST (stale once 1.2.2 is published or changed)
+Current task: 1.2.2 "A bar you can read" - Heart health bar colours: Swamp mud brown (0.4,0.3,0.1) -> bog green (0.45,0.85,0.15),
+  Mistlands dark purple (0.3,0.1,0.5) -> bright violet (0.65,0.4,1.0) (owner: "fix both", after a New Dawn report: brown on brown).
+  BlightedUIManager.GetBiomeColor only; bar fill only (Sub-Boss tint untouched).
+Gate: build 0/0 PASS; refcheck client + server PASS; README forged (26 of 26 badges); fold 0 failed of 20, PDB packed.
+  NOT ASSESSED: client autotest (needs a game window - owner asked first), server smoke, in-game look (owner preview PNG
+  ~/Desktop/BWH boss bar colours.png), design check (no DESIGN.md).
+Package: HexiumDistrib/BlightedWorldHeart-v1.2.2.zip (DLL sha256 fd5e6a79...). Stores at 1.2.1; 1.2.2 free on both.
+Next step: owner's go to publish to TS + Hexium + GitHub (release/1.2.2 branch, v1.2.2 release, RGlabs84 no-reply identity).
+  New Dawn runs 1.2.1 (server + WL): exact-version mod, so it needs server + WL + profile together - owner batches New Dawn
+  updates ("wait until I say").
+Blocked on: owner's publish go.
+Open questions for the owner: none.
 NO SUBAGENTS ("just you"). Batch heavy runs, light work in parallel. Never push or mirror to TheWall / Google Drive.
 <!-- /CHECKPOINT -->
 
