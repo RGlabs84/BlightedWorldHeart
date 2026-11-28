@@ -110,7 +110,7 @@ def validate(dist: pathlib.Path, m: dict, plain: str, full: str) -> list:
     except Exception as e:
         need(False, f"pdb_match failed: {e}")
     pdb = (dist / ENTRIES[-1]).read_bytes() if (dist / ENTRIES[-1]).is_file() else b""
-    need(b"/home/" not in pdb and b"rohan" not in pdb, "the PDB holds a home-folder path")
+    need(b"/home/" not in pdb and os.path.basename(os.path.expanduser("~")).encode() not in pdb, "the PDB holds a home-folder path")
     readme = (dist / "README.md").read_text(encoding="utf-8") if (dist / "README.md").is_file() else ""
     need(readme.startswith("<!-- README schema v3 -->"), "README line 1 must be the schema v3 marker (forge it)")
     need("](#" not in readme and '<a href="#' not in readme, "README has jump links (stores break them)")
