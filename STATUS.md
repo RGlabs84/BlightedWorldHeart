@@ -7,10 +7,12 @@ Gate: build 0/0 PASS; refcheck client + server PASS; README forged (26 of 26 bad
   NOT ASSESSED: client autotest (needs a game window - owner asked first), server smoke, in-game look (owner preview PNG
   ~/Desktop/BWH boss bar colours.png), design check (no DESIGN.md).
 Package: HexiumDistrib/BlightedWorldHeart-v1.2.2.zip (DLL sha256 fd5e6a79...). Stores at 1.2.1; 1.2.2 free on both.
-Next step: owner's go to publish to TS + Hexium + GitHub (release/1.2.2 branch, v1.2.2 release, RGlabs84 no-reply identity).
+PUBLISHED 28 Nov ~15:00 EST: Thunderstore + Hexium (upload 522) + GitHub release v1.2.2 on branch release/1.2.2 (commit a6d68cf as RGlabs84);
+  downloaded back TS + GH 7 of 7 identical, Hexium 6 of 7 (manifest rewritten). Frozen.
+Next step: New Dawn later list (owner says when).
   New Dawn runs 1.2.1 (server + WL): exact-version mod, so it needs server + WL + profile together - owner batches New Dawn
   updates ("wait until I say").
-Blocked on: owner's publish go.
+Blocked on: owner's New Dawn go. Note: MIGRATE-1.0.md (3) and tools/fold.py (1) already carry the owner's name / home path on public origin - scrub when asked.
 Open questions for the owner: none.
 NO SUBAGENTS ("just you"). Batch heavy runs, light work in parallel. Never push or mirror to TheWall / Google Drive.
 <!-- /CHECKPOINT -->
