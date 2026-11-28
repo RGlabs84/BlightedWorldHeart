@@ -16,7 +16,7 @@
 > 4. **`Heightmap.FindBiome` returns `None` without a loaded heightmap**, i.e. everywhere but the origin on a dedicated
 >    server (unchanged since pre-1.0, but the BarrkBOT export is new and server-side). Falls back to `WorldGenerator.GetBiome`.
 > Plus the 1.0 Deep North content is now wired in (see CHANGELOG 1.1.0). Source of truth for the data claims:
-> `/home/rohan/valheim-testbed/profiles/v1012-TheEye/BepInEx/config/WubarrksEye_Dumps/2026-09-11_10-32-25/Values_Dump.json`.
+> `~/valheim-testbed/profiles/v1012-TheEye/BepInEx/config/WubarrksEye_Dumps/2026-09-11_10-32-25/Values_Dump.json`.
 
 > **Verified 2026-09-11 on Valheim 1.0.12 (build 25253764/25253791, network version 40) - BlightedHeart 1.0.10, no change
 > needed.** The 1.0.10 DLL built on 2026-09-09 (md5 `d245a51474abc900c5198134661bce6b`, identical in `bin/Release/net48/`,
@@ -97,7 +97,7 @@
 >
 > Evidence: refcheck of the staged DLL against the 1.0.12 client and dedicated-server Managed folders, both `checked 2543
 > references, 10 Harmony targets (0 dynamic) - RESULT: OK`
-> (`/tmp/claude-1000/-home-rohan-WubarrkCODING/7e501e8a-0a25-46f2-aaca-99a485eceb49/scratchpad/refcheck-1012/final-BlightedHeart-BlightedHeart-{client,server}.txt`).
+> (`<session scratchpad>/refcheck-1012/final-BlightedHeart-BlightedHeart-{client,server}.txt`).
 > Boot on the 1.0.12 Linux dedicated server (`Valheim version: l-1.0.12 (network version 40)`), profile
 > `~/valheim-testbed/profiles/final-BlightedHeart`: `BOOTED after 23s`, `Loading [BlightedWorldHeart 1.0.10]`,
 > `BlightedWorldHeart v1.0.10 loaded.`, `BlightedWorldHeart prefab registered. Runtime cleanup will happen on spawn.`,
@@ -106,7 +106,7 @@
 > profile's 1.0.7 run preserved in `logs-1.0.7-run/LogOutput.log` (42 lines each); no Harmony/Missing*/TypeLoad line in
 > either `LogOutput.log` or `server-console.log`, the only warnings are the same eight Jotunn ambiguous-asset notes.
 > Result file:
-> `/tmp/claude-1000/-home-rohan-WubarrkCODING/7e501e8a-0a25-46f2-aaca-99a485eceb49/scratchpad/boot-1012/final-BlightedHeart.txt`.
+> `<session scratchpad>/boot-1012/final-BlightedHeart.txt`.
 > Engine delta consulted: `MigrationStation/diffs/{server,client}_assembly_valheim_1.0.7_to_1.0.12.md` + `.ildiff.txt`,
 > the decompile diffs under `.../scratchpad/decomp-diff/`, and the 1.0.7 / 1.0.12 decompiles in `libs-Tools`. Still
 > open, unchanged from 09-09: not exercised with a client attached. Pre-existing and unrelated to 1.0.12, noted only:
