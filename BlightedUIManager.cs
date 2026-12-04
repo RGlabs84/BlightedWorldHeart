@@ -135,15 +135,24 @@ namespace BlightedHeart
             GameObject textObj = new GameObject("NameText");
             textObj.transform.SetParent(barObj.transform, false);
             var textRt = textObj.AddComponent<RectTransform>();
-            textRt.anchorMin = new Vector2(0.5f, 0.5f);
-            textRt.anchorMax = new Vector2(0.5f, 0.5f);
+            // 1.2.3 (9L): the name spans the bar itself (2 px over it top and bottom) and shrinks to fit, never below 10 px:
+            // translated Sub-Boss names run to ~36 characters ("Rindengebundene Hülle der Verseuchung") and spilled out of
+            // the 250 px bar when the text box was a fixed 500 x 30. A name that fits keeps its size (UpdateBars sets the max).
+            // Only 2 px over: with 5 px, best fit chose two cramped lines over one smaller line (in-game run, German).
+            textRt.anchorMin = Vector2.zero;
+            textRt.anchorMax = Vector2.one;
             textRt.pivot = new Vector2(0.5f, 0.5f);
-            textRt.anchoredPosition = new Vector2(0, 0); // Center in the bar
-            textRt.sizeDelta = new Vector2(500, 30);
+            textRt.offsetMin = new Vector2(4, -2);
+            textRt.offsetMax = new Vector2(-4, 2);
             nameText = textObj.AddComponent<Text>();
             nameText.alignment = TextAnchor.MiddleCenter;
             nameText.color = Color.white;
             nameText.fontSize = 20; // Ensure a readable font size
+            nameText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            nameText.verticalOverflow = VerticalWrapMode.Truncate;
+            nameText.resizeTextForBestFit = true;
+            nameText.resizeTextMinSize = 10;
+            nameText.resizeTextMaxSize = nameText.fontSize;
             
             if (_valheimFont != null) 
             {
@@ -211,7 +220,7 @@ namespace BlightedHeart
                 float mainHealth = _activeHeart.m_health;
                 float mainMaxHealth = _activeHeart.m_maxHealth;
                 _mainBossFill.color = GetBiomeColor(_activeHeart.CurrentBiome);
-                _mainBossName.text = "Blighted World Heart";
+                _mainBossName.text = BlightedText.L(BlightedText.HeartName);
                 UpdateFill(_mainBossFill, mainHealth, mainMaxHealth);
             }
             else
@@ -286,6 +295,16 @@ namespace BlightedHeart
                 _subBoss2Bar.anchoredPosition = new Vector2(0, baseYOffset);
                 _subBoss2Name.fontSize = 20;
             }
+
+            // best fit shrinks from resizeTextMaxSize, so it follows whatever size the layout above chose
+            FitName(_mainBossName);
+            FitName(_subBoss1Name);
+            FitName(_subBoss2Name);
+        }
+
+        private static void FitName(Text t)
+        {
+            if (t != null && t.resizeTextMaxSize != t.fontSize) t.resizeTextMaxSize = t.fontSize;
         }
 
         private void UpdateFill(Image fill, float current, float max)
@@ -296,10 +315,10 @@ namespace BlightedHeart
 
         private string GetLocalizedBlightedName(string rawName)
         {
-            if (string.IsNullOrEmpty(rawName)) return "Blighted Unknown";
+            if (string.IsNullOrEmpty(rawName)) return BlightedText.L(BlightedText.HudBlighted, BlightedText.L(BlightedText.HudUnknown));
             if (rawName.StartsWith("Blighted")) return rawName; // Fallback
-            string localized = Localization.instance.Localize(rawName);
-            return $"Blighted {localized}";
+            // "Blighted $1" with the creature's own translated name: "$bwh_subboss_hivebrute", or a vanilla "$enemy_troll"
+            return BlightedText.L(BlightedText.HudBlighted, BlightedText.L(rawName));
         }
 
         private Color GetBiomeColor(Heightmap.Biome biome)

@@ -78,19 +78,19 @@ namespace BlightedHeart
             foreach (string baseWeapon in weapons)
             {
                 // 1. Serpent (Poison)
-                string wSerpent = CreateWeaponVariant(biome, baseWeapon, "Serpent", "of the Serpent", "Attacks deal additional poison damage.", scale, (shared) => {
+                string wSerpent = CreateWeaponVariant(biome, baseWeapon, "Serpent", BlightedText.SuffixSerpent, BlightedText.EffectWeaponSerpent, scale, (shared) => {
                     shared.m_damages.m_poison += 10f * scale;
                 });
                 if (wSerpent != null) BiomeWeaponDrops[biome].Add(wSerpent);
 
                 // 2. Wraith (Spirit)
-                string wWraith = CreateWeaponVariant(biome, baseWeapon, "Wraith", "of the Wraith", "Attacks deal additional spirit damage.", scale, (shared) => {
+                string wWraith = CreateWeaponVariant(biome, baseWeapon, "Wraith", BlightedText.SuffixWraith, BlightedText.EffectWeaponWraith, scale, (shared) => {
                     shared.m_damages.m_spirit += 10f * scale;
                 });
                 if (wWraith != null) BiomeWeaponDrops[biome].Add(wWraith);
 
                 // 3. Blight (Poison + Spirit + Physical)
-                string wBlight = CreateWeaponVariant(biome, baseWeapon, "Blight", "of the Blight", "Attacks deal increased physical, poison, and spirit damage.", scale, (shared) => {
+                string wBlight = CreateWeaponVariant(biome, baseWeapon, "Blight", BlightedText.SuffixBlight, BlightedText.EffectWeaponBlight, scale, (shared) => {
                     shared.m_damages.m_poison += 5f * scale;
                     shared.m_damages.m_spirit += 5f * scale;
                     shared.m_damages.m_slash *= (1f + 0.05f * scale);
@@ -104,28 +104,28 @@ namespace BlightedHeart
             foreach (string baseArmor in armors)
             {
                 // 1. Bastion (Pure Defense)
-                string aBastion = CreateArmorVariant(biome, baseArmor, "Bastion", "of the Bastion", "Increased armor rating and durability.", scale, (shared) => {
+                string aBastion = CreateArmorVariant(biome, baseArmor, "Bastion", BlightedText.SuffixBastion, BlightedText.EffectArmorBastion, scale, (shared) => {
                     shared.m_armor *= (1f + 0.1f * scale);
                     shared.m_maxDurability *= 1.5f;
                 });
                 if (aBastion != null) BiomeArmorDrops[biome].Add(aBastion);
 
                 // 2. Serpent (Poison Resist)
-                string aSerpent = CreateArmorVariant(biome, baseArmor, "Serpent", "of the Serpent", "Grants resistance to Poison.", scale, (shared) => {
+                string aSerpent = CreateArmorVariant(biome, baseArmor, "Serpent", BlightedText.SuffixSerpent, BlightedText.EffectArmorSerpent, scale, (shared) => {
                     if (shared.m_damageModifiers == null) shared.m_damageModifiers = new List<HitData.DamageModPair>();
                     shared.m_damageModifiers.Add(new HitData.DamageModPair { m_type = HitData.DamageType.Poison, m_modifier = HitData.DamageModifier.Resistant });
                 });
                 if (aSerpent != null) BiomeArmorDrops[biome].Add(aSerpent);
 
                 // 3. Wraith (Spirit Resist)
-                string aWraith = CreateArmorVariant(biome, baseArmor, "Wraith", "of the Wraith", "Grants resistance to Spirit damage.", scale, (shared) => {
+                string aWraith = CreateArmorVariant(biome, baseArmor, "Wraith", BlightedText.SuffixWraith, BlightedText.EffectArmorWraith, scale, (shared) => {
                     if (shared.m_damageModifiers == null) shared.m_damageModifiers = new List<HitData.DamageModPair>();
                     shared.m_damageModifiers.Add(new HitData.DamageModPair { m_type = HitData.DamageType.Spirit, m_modifier = HitData.DamageModifier.Resistant });
                 });
                 if (aWraith != null) BiomeArmorDrops[biome].Add(aWraith);
 
                 // 4. Blight (Combo)
-                string aBlight = CreateArmorVariant(biome, baseArmor, "Blight", "of the Blight", "Increased armor and resistance to Poison and Spirit.", scale, (shared) => {
+                string aBlight = CreateArmorVariant(biome, baseArmor, "Blight", BlightedText.SuffixBlight, BlightedText.EffectArmorBlight, scale, (shared) => {
                     shared.m_armor *= (1f + 0.05f * scale);
                     if (shared.m_damageModifiers == null) shared.m_damageModifiers = new List<HitData.DamageModPair>();
                     shared.m_damageModifiers.Add(new HitData.DamageModPair { m_type = HitData.DamageType.Poison, m_modifier = HitData.DamageModifier.Resistant });
@@ -406,8 +406,7 @@ namespace BlightedHeart
             // the available-recipes list empty for every station.
             if (shared.m_dlc == null) shared.m_dlc = string.Empty;
             
-            shared.m_name = $"Blighted {shared.m_name} {suffixName}";
-            shared.m_description = $"<color=yellow>{effectDescription}</color>\n{shared.m_description}";
+            SetNameAndDescription(newName, shared, suffixName, effectDescription);
             
             // Base scaling
             shared.m_damages.m_blunt *= (1f + 0.05f * scale);
@@ -467,8 +466,7 @@ namespace BlightedHeart
             // Ensure m_dlc is never null (same guard as CreateWeaponVariant)
             if (shared.m_dlc == null) shared.m_dlc = string.Empty;
             
-            shared.m_name = $"Blighted {shared.m_name} {suffixName}";
-            shared.m_description = $"<color=yellow>{effectDescription}</color>\n{shared.m_description}";
+            SetNameAndDescription(newName, shared, suffixName, effectDescription);
             
             // Base scaling
             shared.m_armor *= (1f + 0.05f * scale);
@@ -512,6 +510,22 @@ namespace BlightedHeart
 
             return newName;
         }
+
+        // 1.2.3: the name and the effect line are $bwh_ tokens around the base item's own vanilla tokens, so Valheim
+        // translates every part: "$bwh_item_blighted $item_sword_bronze $bwh_suffix_serpent".
+        // m_name is also what a player's save remembers an item by (m_knownMaterial), so the 1.2.2 name - the English
+        // words around the base token - is kept here: a player who already knew the item is not shown "New item" again.
+        private static readonly Dictionary<string, string> _legacyNames = new Dictionary<string, string>();
+
+        private static void SetNameAndDescription(string prefabName, ItemDrop.ItemData.SharedData shared, string suffixToken, string effectToken)
+        {
+            _legacyNames[prefabName] = $"Blighted {shared.m_name} {BlightedText.Wire(suffixToken)}";
+            shared.m_name = $"{BlightedText.ItemPrefix} {shared.m_name} {suffixToken}";
+            shared.m_description = $"<color=yellow>{effectToken}</color>\n{shared.m_description}";
+        }
+
+        public static string LegacyName(string prefabName) =>
+            prefabName != null && _legacyNames.TryGetValue(prefabName, out string legacy) ? legacy : null;
 
         private static void TintItemPrefab(CustomItem customItem)
         {
@@ -683,6 +697,15 @@ namespace BlightedHeart
                 return;
 
             string prefabName = item.m_dropPrefab.name;
+
+            // 1.2.3 renamed every Blighted item to translatable tokens. Known under its 1.2.2 name = known: no second
+            // "New item" popup for gear the player already had.
+            string legacy = BlightedItemsManager.LegacyName(prefabName);
+            if (legacy != null && item.m_shared != null && __instance.m_knownMaterial.Contains(legacy))
+            {
+                __instance.m_knownMaterial.Add(item.m_shared.m_name);
+            }
+
             if (ObjectDB.instance == null) return;
 
             Recipe recipe = ObjectDB.instance.m_recipes.FirstOrDefault(

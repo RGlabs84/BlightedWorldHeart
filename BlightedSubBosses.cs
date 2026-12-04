@@ -20,7 +20,10 @@ namespace BlightedHeart
         {
             public string Id;          // our prefab name
             public string Donor;       // the vanilla creature it is cloned from
-            public string DisplayName; // shown on the health bar
+            public string DisplayName; // the English name (README, logs); BlightedText.English holds the same words
+
+            // 1.2.3: the creature's m_name, a $bwh_ token every client translates (health bar, enemy HUD, death message).
+            public string NameToken => "$bwh_subboss_" + Id.Substring("BlightedSB_".Length).ToLowerInvariant();
         }
 
         public static readonly Def HiveBrute = new Def { Id = "BlightedSB_HiveBrute", Donor = "Troll", DisplayName = "Hive Brute" };
@@ -66,7 +69,7 @@ namespace BlightedHeart
                 Character ch = go.GetComponent<Character>();
                 if (ch != null)
                 {
-                    ch.m_name = d.DisplayName;
+                    ch.m_name = d.NameToken;
                     ch.m_boss = false;        // our own health bar draws it (see BlightedSubBoss)
                 }
 

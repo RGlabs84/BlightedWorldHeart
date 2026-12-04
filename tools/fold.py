@@ -45,7 +45,8 @@ def forge_readme(dist: pathlib.Path) -> bool:
     if not src.exists() or not FORGE.exists():
         print(f"fold: cannot forge the README ({'no README.src.md' if not src.exists() else 'no ' + str(FORGE)})")
         return False
-    cmd = [sys.executable, "-I", str(FORGE), str(src), str(dist / "README.md"),
+    # -X utf8: on Windows -I ignores PYTHONIOENCODING and stdout is cp1252, so the forge's rune output crashed (1.2.3)
+    cmd = [sys.executable, "-I", "-X", "utf8", str(FORGE), str(src), str(dist / "README.md"),
            "--manifest", str(dist / "manifest.json"), "--code-root", str(ROOT)]
     if os.environ.get("BH_CHECK_BADGES") == "1":
         cmd.append("--check-badges")

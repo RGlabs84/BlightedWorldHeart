@@ -41,14 +41,14 @@ namespace BlightedHeart
             {
                 if (item.m_stack < requiredAmount)
                 {
-                    user.Message(MessageHud.MessageType.Center, $"Need {requiredAmount} {item.m_shared.m_name}");
+                    user.Message(MessageHud.MessageType.Center, BlightedText.L(BlightedText.MsgNeedOffering, requiredAmount.ToString(), BlightedText.L(item.m_shared.m_name)));
                     __result = true;
                     return false; // Skip original
                 }
 
                 // Consume item
                 user.GetInventory().RemoveItem(item, requiredAmount);
-                user.Message(MessageHud.MessageType.Center, "The Blighted World Heart awakens!");
+                user.Message(MessageHud.MessageType.Center, BlightedText.MsgAwakens);
 
                 // Spawn the boss
                 SpawnBlightedHeart(__instance, user);

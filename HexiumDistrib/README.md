@@ -3,7 +3,7 @@
 # 🫀 The Blighted World Heart
 
 ![ᚺ THE BLIGHTED WORLD HEART · A RAID AT EVERY ALTAR](https://img.shields.io/badge/THE_BLIGHTED_WORLD_HEART-A_RAID_AT_EVERY_ALTAR-5b2a6e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMiAxVjEzTTggMVYxM00yIDVMOCA5IiBmaWxsPSJub25lIiBzdHJva2U9IiNhNDg5YWYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)
-![VERSION · 1.2.2](https://img.shields.io/badge/VERSION-1.2.2-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 1.2.3](https://img.shields.io/badge/VERSION-1.2.3-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![CLIENT + SERVER · EVERYONE NEEDS IT](https://img.shields.io/badge/CLIENT_%2B_SERVER-EVERYONE_NEEDS_IT-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
 | 🫀 **8 altars** | 👹 **6 Hive Sub-Bosses** | 🗡️ **367 items** | ☠️ **One faction** |
@@ -20,16 +20,19 @@ As it bleeds it summons Sub-Bosses. When it dies it scatters Blighted gear, stro
 
 ---
 
-![ᛞ NEW IN 1.2.2 · A BAR YOU CAN READ](https://img.shields.io/badge/NEW_IN_1.2.2-A_BAR_YOU_CAN_READ-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 1.2.3 · THE HEART SPEAKS YOUR TONGUE](https://img.shields.io/badge/NEW_IN_1.2.3-THE_HEART_SPEAKS_YOUR_TONGUE-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-**The Heart's health bar is easy to read in every biome now.**
+**Everything the mod shows you now follows your game language: item names and effects, the six Sub-Bosses, the health bars and the Heart's messages.**
 
-| You | It |
+| Language | |
 |---|---|
-| **fight a Swamp Heart** | its bar is a bright bog green, not mud brown on a dark bar in a brown swamp |
-| **fight a Mistlands Heart** | its bar is a bright violet, not dark purple |
+| 🇬🇧 **English** | the source text |
+| 🇩🇪 German · 🇫🇷 French · 🇪🇸 Spanish · 🇧🇷 Portuguese (Brazil) · 🇷🇺 Russian · 🇵🇱 Polish | ⚠️ machine-translated |
+| 🇨🇳 Chinese (Simplified) · 🇰🇷 Korean · 🇯🇵 Japanese | ⚠️ machine-translated |
 
-🔹 Still here from 1.2.0: six Hive Sub-Bosses of the Heart's own, and one Blighted faction that fights everything else.
+⚠️ **The nine translations are machine translations**, a starting point until native speakers correct them. Anything not translated shows in English, so a missing word never breaks a name.
+
+🔹 Still here from 1.2.2: a Heart health bar you can read in every biome.
 
 ---
 
@@ -144,6 +147,17 @@ Blighted gear drops only from the Heart. You upgrade it at the usual station wit
 </details>
 
 <details>
+<summary>🌐 <b>Fix a word, or add your language</b></summary>
+
+1. Open `BepInEx/config/BlightedHeart/Translations/`. The mod keeps the current English there as `TEMPLATE-English.json`.
+2. Make a folder named after Valheim's language, such as `German`, `Swedish` or `Portuguese_Brazilian`, and put a `.json` file in it with the lines you want to change.
+3. Restart the game. Your lines win over the built-in ones; every line you leave out stays as it was. Keep `$1` and `$2`: they stand for the amount and the item.
+
+A file the mod cannot read is skipped with a warning in the log, never an error.
+
+</details>
+
+<details>
 <summary>🛠️ <b>Upgrade a Blighted item</b></summary>
 
 Pick it up and it appears in the station's **Upgrade** tab, never the Craft tab: Blighted gear is loot, not a recipe. Each level costs the biome's trophies plus the base item's own materials. With `Allow Refinement Forge Upgrades` on, the Refinement Forge can push it further, with vanilla's chance to fail.
@@ -158,7 +172,7 @@ Pick it up and it appears in the station's **Upgrade** tab, never the Craft tab:
 |---|---|---|
 | a player cannot join a server that runs it (Jotunn refuses the version mismatch) | owns every setting; all of them are admin-only and sync to players | sees the Heart and the health bar; whoever owns the Heart's area runs its waves and Sub-Bosses |
 
-The **minor** version must match: 1.2.x joins 1.2.x.
+The **minor** version must match: 1.2.x joins 1.2.x. A 1.2.2 player in a 1.2.3 fight still reads the Heart's messages, in English.
 
 ---
 

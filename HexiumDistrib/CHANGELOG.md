@@ -7,6 +7,17 @@
 
 ---
 
+## 🟢 [1.2.3]
+
+### ⚙️ Added
+- **The mod speaks your game language.** Every Blighted item name and effect line, the six Sub-Bosses, both health bars and the Heart's messages now follow the language set in Valheim.
+- **English, plus nine machine translations:** German, French, Spanish, Portuguese (Brazil), Russian, Polish, Chinese (Simplified), Korean and Japanese. They are a starting point until native speakers correct them; anything not translated shows in English.
+- **Your own words:** a `.json` file in `BepInEx/config/BlightedHeart/Translations/<Language>/` fixes a line or adds a language, no update needed. The current English is kept beside it as `TEMPLATE-English.json`. A broken file is skipped with a warning.
+
+### 🔍 Compatibility
+- Blighted items keep their stats, their upgrades and their place in your inventory. Their names are now built from translatable words, so gear you already knew stays known: no second "New item" popup.
+- A 1.2.2 player in the same fight still reads the Heart's messages, in English. Everyone should still update together.
+
 ## 🟢 [1.2.2]
 
 ### 🛠️ Fixed

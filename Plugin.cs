@@ -16,7 +16,7 @@ namespace BlightedHeart
     {
         public const string PluginGUID = "wubarrk.blightedworldheart";
         public const string PluginName = "BlightedWorldHeart";
-        public const string PluginVersion = "1.2.2";
+        public const string PluginVersion = "1.2.3";
 
         public static bool IsWackyDBInstalled = false;
         public static BlightedHeartPlugin Instance;
@@ -29,6 +29,9 @@ namespace BlightedHeart
 
             // Set up config
             BlightedConfigManager.SetupConfig(this);
+
+            // 1.2.3: every player-visible string as a $bwh_ token, English always loaded as the fallback
+            BlightedLocalization.Setup();
 
             // Matched IGNORING CASE - Chainloader.PluginInfos is ordinal/case-sensitive, so a plugin that
             // re-cases its own GUID between releases silently stops being detected. See PluginLookup.

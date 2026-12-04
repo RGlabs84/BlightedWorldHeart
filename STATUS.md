@@ -1,19 +1,23 @@
 <!-- CHECKPOINT -->
-Updated: 2026-11-28 14:50 EST (stale once 1.2.2 is published or changed)
-Current task: 1.2.2 "A bar you can read" - Heart health bar colours: Swamp mud brown (0.4,0.3,0.1) -> bog green (0.45,0.85,0.15),
-  Mistlands dark purple (0.3,0.1,0.5) -> bright violet (0.65,0.4,1.0) (owner: "fix both", after a New Dawn report: brown on brown).
-  BlightedUIManager.GetBiomeColor only; bar fill only (Sub-Boss tint untouched).
-Gate: build 0/0 PASS; refcheck client + server PASS; README forged (26 of 26 badges); fold 0 failed of 20, PDB packed.
-  NOT ASSESSED: client autotest (needs a game window - owner asked first), server smoke, in-game look (owner preview PNG
-  ~/Desktop/BWH boss bar colours.png), design check (no DESIGN.md).
-Package: HexiumDistrib/BlightedWorldHeart-v1.2.2.zip (DLL sha256 fd5e6a79...). Stores at 1.2.1; 1.2.2 free on both.
-PUBLISHED 28 Nov ~15:00 EST: Thunderstore + Hexium (upload 522) + GitHub release v1.2.2 on branch release/1.2.2 (commit a6d68cf as RGlabs84);
-  downloaded back TS + GH 7 of 7 identical, Hexium 6 of 7 (manifest rewritten). Frozen.
-Next step: New Dawn later list (owner says when).
-  New Dawn runs 1.2.1 (server + WL): exact-version mod, so it needs server + WL + profile together - owner batches New Dawn
-  updates ("wait until I say").
-Blocked on: owner's New Dawn go. Note: MIGRATE-1.0.md (3) and tools/fold.py (1) already carry the owner's name / home path on public origin - scrub when asked.
-Open questions for the owner: none.
+Updated: 2026-12-03 22:00 EST, Windows box (stale once 1.2.3 is published or changed)
+Current task: 1.2.3 "9L" - multi-language support (owner names the schema "9L", to reuse in every mod:
+  libs-Tools/IMPLEMENTATIONS/9L-LOCALIZATION.md). English + 9 machine translations (owner: default 7 + Korean + Japanese):
+  German, French, Spanish, Portuguese_Brazilian, Russian, Polish, Chinese, Korean, Japanese. 25 $bwh_ tokens.
+  Code: BlightedLocalization.cs (English compiled in, Translations/<Lang>/blightedheart.json embedded, overrides in
+  BepInEx/config/BlightedHeart/Translations/<Lang>/), item m_name = "$bwh_item_blighted $item_x $bwh_suffix_y" with 1.2.2-name
+  known-item migration, Sub-Boss m_name tokens, wire messages stay English (receiver swaps), HUD + altar messages.
+Gate (Windows, 2026-12-03) VERDICT PASS with NOT ASSESSED items: build 0/0 PASS; check_translations 0 failed of 1072;
+  refcheck client + server 4710 refs, 17 of 17 targets; server smoke (tools/server-smoke.ps1) 0 failed of 8 (14 engine
+  error lines = vanilla -Baseline 14); client autotest (tools/bh-autotest/run-autotest.ps1, phase L) 160 pass 0 fail of 160,
+  0 error lines, real saves byte-identical, registry restored; fold 0 failed of 20, 26 badges, PDB match; zip DLL = tested DLL.
+  NOT ASSESSED: clean Gale install of the zip, old 1.2.2 saves in a real profile, 2-client multiplayer, design check (no DESIGN.md).
+Package: HexiumDistrib/BlightedWorldHeart-v1.2.3.zip (DLL sha256 dd8c5485...). NOT published.
+Next step: owner's word to publish ("pub to 3") and/or New Dawn rollout. Polish: German Sub-Boss "Rindengebundene Hülle"
+  shrinks to 12 px on the 250 px bar (a shorter name, e.g. "Rindenhülle", would fix it).
+Blocked on: nothing. New Dawn still runs 1.2.1 (owner batches New Dawn updates).
+Note: the copy from TheWall had a stale git index (staged deletions of files on disk): reset to HEAD 670f084, files untouched;
+  core.autocrlf=false set for this repo (LF history). MIGRATE-1.0.md / tools/fold.py name+path scrub still pending (owner).
+Open questions for the owner: native-speaker review of the 9 machine translations (README says machine-translated).
 NO SUBAGENTS ("just you"). Batch heavy runs, light work in parallel. Never push or mirror to TheWall / Google Drive.
 <!-- /CHECKPOINT -->
 

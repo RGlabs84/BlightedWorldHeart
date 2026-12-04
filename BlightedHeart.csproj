@@ -3,7 +3,7 @@
     <TargetFramework>net48</TargetFramework>
     <AssemblyName>BlightedHeart</AssemblyName>
     <Description>A Valheim mod that adds the Blighted World Heart boss.</Description>
-    <Version>1.2.2</Version>
+    <Version>1.2.3</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
     <!-- Release packaging (studio rule 2026-11-20, DwarvenDefender's csproj): a deterministic build whose matching portable PDB
@@ -33,9 +33,22 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- JotunnLib's NuGet props reference <Valheim install>/publicized_assemblies/*, which exists only after Jotunn's own
+         prebuild, plus two BepInEx files the pack does not hold; unresolved they are 12 MSB3245 warnings on a machine with
+         Steam Valheim installed (1.2.3, Windows). The publicized game assemblies come from libs-Tools below, BepInEx from
+         BepInEx.Core, so exactly these are dropped; the rest of the props' references stay as before. -->
+    <Reference Remove="assembly_googleanalytics_publicized;assembly_guiutils_publicized;assembly_lux_publicized;assembly_postprocessing_publicized;assembly_simplemeshcombine_publicized;assembly_sunshafts_publicized;assembly_utils_publicized;assembly_valheim_publicized;SoftReferenceableAssets_publicized;gui_framework_publicized;BepInEx.Preloader;HarmonyXInterop" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- tools/ holds the in-game test driver (tools/bh-autotest), its own project: never part of the mod. -->
     <Compile Remove="tools/**" />
     <None Remove="tools/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 1.2.3 translations: Translations/<Language>/blightedheart.json, read by BlightedLocalization (English is the source) -->
+    <EmbeddedResource Include="Translations\**\blightedheart.json" LogicalName="BlightedHeart.Translations.$([System.String]::Copy('%(RecursiveDir)').Replace('\','').Replace('/','')).json" />
   </ItemGroup>
 
   <ItemGroup>

@@ -282,7 +282,7 @@ namespace BlightedHeart
             // Announce death
             if (Player.m_localPlayer != null)
             {
-                Player.MessageAllInRange(transform.position, 200f, MessageHud.MessageType.Center, "The Blighted World Heart has been purified!");
+                Player.MessageAllInRange(transform.position, 200f, MessageHud.MessageType.Center, BlightedText.Wire(BlightedText.MsgPurified));   // English on the wire: BlightedText.WireToToken
             }
             
             // Destroy the object
@@ -529,7 +529,7 @@ namespace BlightedHeart
                 
             if (spawned > 0 && BlightedConfigManager.EnableWaveAnnouncement.Value)
             {
-                Player.MessageAllInRange(transform.position, 100f, BlightedConfigManager.WaveAnnouncementLocation.Value, "The Blighted World Heart cries out for the fallen...");
+                Player.MessageAllInRange(transform.position, 100f, BlightedConfigManager.WaveAnnouncementLocation.Value, BlightedText.Wire(BlightedText.MsgWave));   // English on the wire: BlightedText.WireToToken
             }
         }
 

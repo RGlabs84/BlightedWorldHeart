@@ -101,7 +101,7 @@ namespace BHAutoTest
             // --- the clone itself: name, not a boss, never a pet or a breeder, our look component
             Character ch = go.GetComponent<Character>();
             var tame = go.GetComponentsInChildren<Tameable>(true).Length + go.GetComponentsInChildren<Procreation>(true).Length + go.GetComponentsInChildren<Growup>(true).Length;
-            Check(ch != null && ch.m_name == d.DisplayName && !ch.m_boss && tame == 0 && go.GetComponent<BlightedSubBossLook>() != null,
+            Check(ch != null && ch.m_name == d.NameToken &&!ch.m_boss && tame == 0 && go.GetComponent<BlightedSubBossLook>() != null,
                 $"{tag}: the clone", $"name '{ch?.m_name}', boss {ch?.m_boss}, taming/breeding components {tame}, look {(go.GetComponent<BlightedSubBossLook>() != null)}, " +
                 $"scale {go.transform.localScale.x:0.00} (expected {expectScale:0.00})");
 

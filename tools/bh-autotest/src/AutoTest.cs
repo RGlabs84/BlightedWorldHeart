@@ -6,7 +6,7 @@
 // DwarvenDefender's DDPlaytest (no engine setting touched from Awake, reflection screenshots, kill as the last resort).
 // Facts: libs-Tools/VALHEIM-CLIENT-TEST-DRIVER-FACTS.md.
 //
-// Phases (README.md): A boot, W world, S the six Sub-Bosses' art, F faction, H the Heart end to end, D damage and drops,
+// Phases (README.md): A boot, W world, L 9L localization (1.2.3), S the six Sub-Bosses' art, F faction, H the Heart end to end, D damage and drops,
 // R the Heart resumes after a reload.
 // Every phase logs PASS / FAIL / WARN / SKIP / INFO lines to <out>/results.tsv + results.txt (and the BepInEx log),
 // runs inside Flat (an exception fails that phase, never the run), and a hard overall timeout quits the game.
@@ -41,6 +41,7 @@ namespace BHAutoTest
         static float timeoutSeconds = 1800f;
         static DateTime startedUtc;
         static Coroutine mainRoutine;
+        static string saveDir, saveRefusal;
 
         const string WorldName = "BHAutoTest";
         const string WorldSeed = "BlightTest01";
@@ -62,6 +63,18 @@ namespace BHAutoTest
             Directory.CreateDirectory(Img);
             if (float.TryParse(Environment.GetEnvironmentVariable("BH_AUTOTEST_TIMEOUT") ?? "", NumberStyles.Float, IC, out float t) && t > 60f)
                 timeoutSeconds = t;
+
+            // Windows (no fake HOME, 1.2.3 port from DvergrAlliesAutoTest): every character and world this run makes goes to the
+            // run's own save folder, never the owner's AppData\LocalLow\IronGate. Utils.SetSaveDataPath is what the dedicated
+            // server's -savedir calls; the client never parses -savedir, so the driver sets it. Refuse if unset on Windows.
+            saveDir = Environment.GetEnvironmentVariable("BH_AUTOTEST_SAVEDIR");
+            if (!string.IsNullOrEmpty(saveDir))
+            {
+                Directory.CreateDirectory(saveDir);
+                Utils.SetSaveDataPath(saveDir);
+            }
+            else if (Application.platform == RuntimePlatform.WindowsPlayer)
+                saveRefusal = "BH_AUTOTEST_SAVEDIR is not set: on Windows the run would write the owner's real Valheim saves";
 
             ErrorWatch.Install();
             H = new Harmony("wubarrk.bhautotest");
@@ -264,11 +277,25 @@ namespace BHAutoTest
             StartCoroutine(Mute());
             yield return new WaitForSecondsRealtime(4f);
 
+            string savePath = Utils.GetSaveDataPath(FileHelpers.FileSource.Local);
+            if (saveRefusal == null && !string.IsNullOrEmpty(saveDir) &&
+                !Path.GetFullPath(savePath).StartsWith(Path.GetFullPath(saveDir), StringComparison.OrdinalIgnoreCase))
+                saveRefusal = $"the save path is {savePath}, not the run's {saveDir}";
+            if (saveRefusal != null)
+            {
+                phase = "safety";
+                Result("FAIL", "saves redirected to the run folder", saveRefusal + ": nothing run");
+                yield return Quit("safety refusal");
+                yield break;
+            }
+            Log($"saves go to {savePath}");
+
             yield return RunPhase("A", "boot", PhaseA);
             yield return RunPhase("W", "into a single-player world", EnterWorld);
 
             var phases = new (string, string, Func<IEnumerator>)[]
             {
+                ("L", "9L (1.2.3): every string in all ten languages, the bars, the wire message, overrides, fallback, known items", PhaseL),
                 ("S", "the six Hive Sub-Bosses: parts on their bones, materials, tint, screenshots", PhaseS),
                 ("F", "the Blighted faction: IsEnemy matrix and a live mixed-faction watch", PhaseF),
                 ("H", "the Heart end to end: wave, both Sub-Bosses through SpawnSubBoss, death and loot", PhaseH),
