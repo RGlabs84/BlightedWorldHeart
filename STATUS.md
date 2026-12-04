@@ -1,5 +1,8 @@
 <!-- CHECKPOINT -->
-Updated: 2026-12-03 22:00 EST, Windows box (stale once 1.2.3 is published or changed)
+Updated: 2026-12-04, Windows box (stale once 1.2.4 is started or New Dawn moves)
+PUBLISHED 1.2.3 on all three (owner: "Pub to 3", 2026-12-04): Thunderstore, Hexium (upload id 522), GitHub release v1.2.3
+  (branch release/1.2.3, tag v1.2.3 on 674df3d). Served back: Thunderstore 7 of 7 files identical, GitHub 7 of 7, Hexium 6 of 7
+  (manifest.json rewritten). New Dawn NOT updated (still 1.2.1; needs the owner's own word).
 Current task: 1.2.3 "9L" - multi-language support (owner names the schema "9L", to reuse in every mod:
   libs-Tools/IMPLEMENTATIONS/9L-LOCALIZATION.md). English + 9 machine translations (owner: default 7 + Korean + Japanese):
   German, French, Spanish, Portuguese_Brazilian, Russian, Polish, Chinese, Korean, Japanese. 25 $bwh_ tokens.
@@ -11,8 +14,8 @@ Gate (Windows, 2026-12-03) VERDICT PASS with NOT ASSESSED items: build 0/0 PASS;
   error lines = vanilla -Baseline 14); client autotest (tools/bh-autotest/run-autotest.ps1, phase L) 160 pass 0 fail of 160,
   0 error lines, real saves byte-identical, registry restored; fold 0 failed of 20, 26 badges, PDB match; zip DLL = tested DLL.
   NOT ASSESSED: clean Gale install of the zip, old 1.2.2 saves in a real profile, 2-client multiplayer, design check (no DESIGN.md).
-Package: HexiumDistrib/BlightedWorldHeart-v1.2.3.zip (DLL sha256 dd8c5485...). NOT published.
-Next step: owner's word to publish ("pub to 3") and/or New Dawn rollout. Polish: German Sub-Boss "Rindengebundene Hülle"
+Package: HexiumDistrib/BlightedWorldHeart-v1.2.3.zip (DLL sha256 dd8c5485..., zip 471a4337...). Frozen: a change is 1.2.4.
+Next step: New Dawn rollout only on the owner's word. Polish (next version): German Sub-Boss "Rindengebundene Hülle"
   shrinks to 12 px on the 250 px bar (a shorter name, e.g. "Rindenhülle", would fix it).
 Blocked on: nothing. New Dawn still runs 1.2.1 (owner batches New Dawn updates).
 Note: the copy from TheWall had a stale git index (staged deletions of files on disk): reset to HEAD 670f084, files untouched;
